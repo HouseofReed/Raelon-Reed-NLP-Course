@@ -43,11 +43,19 @@ All required libraries are installed by the first code cell. A list is also prov
 
 ## Key Findings
 
-- **Classification:** Linear models on TF-IDF features classify the articles with high accuracy (about 95% or higher). Most errors occur between categories with overlapping vocabulary, such as Technology articles about video games being predicted as Sports.
-- **Distinctive vocabulary:** Each category has a clear set of key terms (for example "labour", "election" and "party" for Politics, and "film", "award" and "oscar" for Entertainment). The word "game" ranks highly in both Sports and Technology.
-- **Vocabulary, not style, drives topic classification:** Sentiment, POS and syntactic features perform above chance on their own but add little to TF-IDF features.
-- **Writing style differs by category:** Politics and Technology articles are the longest, and categories differ in their use of numbers, adjectives and sentence complexity.
-- **Entity analysis creates searchable intelligence:** NER and the co-occurrence network show which people, organizations and places drive each category and how they are connected.
+| Model | Test accuracy |
+|-------|---------------|
+| Multinomial Naive Bayes | 93.8% |
+| Logistic Regression | 93.4% |
+| SVM (best original model) | 94.4% |
+| Tuned Linear SVM, sublinear TF-IDF (GridSearchCV) | **96.9%** |
+
+- **Classification:** Linear models on TF-IDF features classify the articles with high accuracy. Most errors occur in multi-topic articles, most often Technology articles about company finances predicted as Business.
+- **Vocabulary, not style, drives topic classification:** TF-IDF alone (96.6% cross-validated) outperformed TF-IDF combined with sentiment and length features (95.5%). Syntactic features alone reached 44.5% and sentiment features alone 37.2% (chance is 20%).
+- **Distinctive vocabulary:** Each category has a clear set of key terms (for example "labour", "blair" and "election" for Politics, and "film", "award" and "oscar" for Entertainment). The word "game" ranks highly in both Sports and Technology.
+- **Writing style differs by category:** Politics has the most complex sentences and the most passive voice; Sports has the shortest, simplest sentences; Business uses the most numbers.
+- **Sentiment:** Entertainment is the most positive category and Politics the most negative (47% of Politics articles are labeled negative).
+- **Entities:** spaCy extracted more than 42,000 entities. Sports, Politics and Entertainment are people-centered, while Business and Technology are organization-centered, and Business contains the most money references.
 
 Detailed results, visualizations and analysis are in the notebook.
 
