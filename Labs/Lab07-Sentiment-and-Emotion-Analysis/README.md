@@ -5,7 +5,7 @@
 
 ## Overview
 
-In this lab I built and compared several approaches to detecting sentiment and emotion in text and speech:
+In this lab, I built and compared several approaches to detecting sentiment and emotion in text and speech:
 
 1. **Rule based sentiment analysis** with VADER and TextBlob
 2. **Machine learning classifiers** (Logistic Regression and Random Forest) trained on TF-IDF features
