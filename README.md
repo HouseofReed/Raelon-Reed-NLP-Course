@@ -2,9 +2,9 @@
 
 ## Raelon Reed
 
-**Course:** ITAI 2373 - Natural Language Processing 
+**Course:** ITAI 2373 - Natural Language Processing
 
-Welcome to my Natural Language Processing (NLP) course portfolio. This repository documents my learning journey throughout the course and showcases the labs and projects I completed while building skills in how computers process and understand human language.
+Welcome to my Natural Language Processing (NLP) course portfolio. This repository documents my learning journey throughout the course and showcases the labs, assignments and projects I completed while building skills in how computers process and understand human language.
 
 ---
 
@@ -52,16 +52,17 @@ Throughout this course I learned how to:
 
 ```
 Raelon-Reed-NLP-Course/
+│
+├── Labs/
+│   ├── Lab07-Sentiment-and-Emotion-Analysis/
+│   └── ...
+│
+├── Assignments/
+│   └── ITAI2373-NewsBot-Midterm/
+│
 ├── README.md
 ├── requirements.txt
-├── .gitignore
-├── Labs/
-│   └── Lab07-Sentiment-and-Emotion-Analysis/
-│       ├── L07_Reed_Raelon_ITAI_2373.ipynb
-│       └── README.md
-└── ITAI2373-NewsBot-Midterm/
-    ├── Midterm_NewsBot_Intelligence_System.ipynb
-    └── README.md
+└── .gitignore
 ```
 
 ---
@@ -89,24 +90,16 @@ Key concepts demonstrated include:
 - Machine learning classification and model comparison
 - Named entity recognition
 
-Full details and results are in the [project folder](ITAI2373-NewsBot-Midterm/).
+Full details and results are in the [project folder](Assignments/ITAI2373-NewsBot-Midterm/).
 
 ---
 
 ## Course Highlights
 
-Some of the topics explored during this course include:
+Some of the topics explored during this course, and where each one appears in this portfolio:
 
-- Introduction to NLP and real-world applications
-- Text preprocessing
-- Audio and speech preprocessing
-- Text representation (Bag-of-Words, TF-IDF)
-- Part-of-speech tagging
-- Syntax parsing and semantic analysis
-- Sentiment and emotion analysis
-- Text classification and named entity recognition
-
---------|-------|-------------------------|
+| Module | Topic | Where it appears |
+|--------|-------|------------------|
 | 1 | Introduction to NLP and real-world applications | NewsBot business case |
 | 2 | Text preprocessing | NewsBot preprocessing pipeline |
 | 3 | Audio and speech preprocessing | Lab 07 speech features |
