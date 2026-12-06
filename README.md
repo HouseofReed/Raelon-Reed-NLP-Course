@@ -4,7 +4,7 @@
 
 **Course:** ITAI 2373 - Natural Language Processing
 
-Welcome to my Natural Language Processing (NLP) course portfolio. This repository documents my learning journey throughout the course and showcases the labs, assignments and projects I completed while building skills in how computers process and understand human language.
+Welcome to my Natural Language Processing (NLP) course portfolio. This repository documents my learning journey throughout the course and showcases the labs and projects I completed while building skills in how computers process and understand human language.
 
 ---
 
@@ -61,8 +61,7 @@ Raelon-Reed-NLP-Course/
 │   ├── Lab07-Sentiment-and-Emotion-Analysis/
 │   └── ...
 │
-├── Assignments/
-│   └── ITAI2373-NewsBot-Midterm/
+├── ITAI2373-NewsBot-Midterm/
 │
 ├── README.md
 ├── requirements.txt
@@ -94,7 +93,7 @@ Key concepts demonstrated include:
 - Machine learning classification and model comparison
 - Named entity recognition
 
-Full details and results are in the [project folder](Assignments/ITAI2373-NewsBot-Midterm/).
+Full details and results are in the [project folder](ITAI2373-NewsBot-Midterm/).
 
 ---
 
