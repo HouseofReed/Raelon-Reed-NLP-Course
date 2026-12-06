@@ -62,6 +62,7 @@ Raelon-Reed-NLP-Course/
 │   └── ...
 │
 ├── ITAI2373-NewsBot-Midterm/
+├── ITAI2373-NewsBot-Final/
 │
 ├── README.md
 ├── requirements.txt
@@ -70,7 +71,20 @@ Raelon-Reed-NLP-Course/
 
 ---
 
-## Featured Project
+## Featured Projects
+
+### NewsBot 2.0 Intelligence System (Final Project)
+
+NewsBot 2.0 extends the midterm into a full news intelligence platform. It combines two Kaggle datasets (BBC News for classification and HuffPost news from 2012-2022 for trends) and integrates every course module into one system that:
+
+- Classifies articles with a calibrated ensemble, confidence scores, multi-label output and a human-review flag
+- Discovers topics with LDA and NMF and tracks how topics and sentiment change over time
+- Maps people, organizations and places into a knowledge graph
+- Summarizes articles and finds related coverage with sentence embeddings
+- Detects and translates Spanish, French, German, Italian and Portuguese articles
+- Answers natural-language questions with follow-ups, such as "Show me positive technology news from 2016"
+
+Full details, notebooks, tests and documentation are in the [project folder](ITAI2373-NewsBot-Final/).
 
 ### NewsBot Intelligence System (Mid-Term Project)
 

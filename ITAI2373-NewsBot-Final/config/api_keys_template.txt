@@ -1,0 +1,13 @@
+# NewsBot 2.0 API key template
+# Copy this file to config/api_keys.txt (which is ignored by git) and fill in your own values.
+# NEVER commit real keys to GitHub.
+#
+# NewsBot 2.0 runs fully on open-source models from Hugging Face and does not
+# require any paid API. The keys below are optional.
+
+# Kaggle (used only to download the datasets; Colab can also use an uploaded kaggle.json)
+KAGGLE_USERNAME=your_kaggle_username
+KAGGLE_KEY=your_kaggle_api_key
+
+# Hugging Face (optional: only needed for gated models or higher download limits)
+HF_TOKEN=your_huggingface_token
