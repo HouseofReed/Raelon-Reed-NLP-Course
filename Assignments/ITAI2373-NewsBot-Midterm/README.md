@@ -76,10 +76,6 @@ I completed this project independently, including:
 - Integrating all components into the NewsBot Intelligence System and testing it on new articles
 - Writing the analysis, business insights and documentation
 
-## Video Demonstration (Optional)
-
-[Add the link to the video demonstration here if I record one]
-
 ## Tools
 
 Python, Google Colab, pandas, NumPy, scikit-learn, NLTK, spaCy, VADER, TextBlob, Matplotlib, Seaborn, WordCloud, NetworkX
