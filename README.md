@@ -54,6 +54,8 @@ Throughout this course I learned how to:
 Raelon-Reed-NLP-Course/
 │
 ├── Labs/
+│   ├── Lab01-NLP-in-Action/
+│   ├── Lab02-Basic-NLP-Preprocessing/
 │   ├── Lab07-Sentiment-and-Emotion-Analysis/
 │   └── ...
 │
@@ -100,8 +102,8 @@ Some of the topics explored during this course, and where each one appears in th
 
 | Module | Topic | Where it appears |
 |--------|-------|------------------|
-| 1 | Introduction to NLP and real-world applications | NewsBot business case |
-| 2 | Text preprocessing | NewsBot preprocessing pipeline |
+| 1 | Introduction to NLP and real-world applications | [Lab 01](Labs/Lab01-NLP-in-Action/), NewsBot business case |
+| 2 | Text preprocessing | [Lab 02](Labs/Lab02-Basic-NLP-Preprocessing/), NewsBot preprocessing pipeline |
 | 3 | Audio and speech preprocessing | Lab 07 speech features |
 | 4 | Text representation (Bag-of-Words, TF-IDF) | Lab 07, NewsBot |
 | 5 | Part-of-speech tagging | NewsBot POS analysis |
