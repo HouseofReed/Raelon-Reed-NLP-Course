@@ -2,7 +2,7 @@
 
 ## Raelon Reed
 
-This repository is my portfolio for **ITAI 2373: Natural Language Processing**. It contains my lab work and my mid-term group project, and it documents how my skills developed as the course moved from basic text processing to complete NLP systems.
+This repository is my portfolio for **ITAI 2373: Natural Language Processing**. It contains my lab work and my mid-term project, and it documents how my skills developed as the course moved from basic text processing to complete NLP systems.
 
 ---
 
@@ -64,7 +64,7 @@ Raelon-Reed-NLP-Course/
 
 ## Featured Project
 
-### NewsBot Intelligence System (Mid-Term Group Project)
+### NewsBot Intelligence System (Mid-Term Project)
 
 The NewsBot Intelligence System is an end-to-end NLP pipeline that processes news articles and turns them into structured, searchable information. Using the BBC News dataset (1,440 articles across Business, Entertainment, Politics, Sports and Technology), the system:
 
@@ -76,7 +76,7 @@ The NewsBot Intelligence System is an end-to-end NLP pipeline that processes new
 - Extracts people, organizations, places, dates and money amounts, and maps how entities are connected
 - Processes new, unseen articles through one integrated pipeline
 
-Full details, results and my contributions are in the [project folder](ITAI2373-NewsBot-Midterm/).
+Full details and results are in the [project folder](ITAI2373-NewsBot-Midterm/).
 
 ---
 

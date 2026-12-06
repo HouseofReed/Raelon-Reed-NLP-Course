@@ -1,6 +1,6 @@
 # NewsBot Intelligence System
 
-**ITAI 2373: Natural Language Processing, Mid-Term Group Project**
+**ITAI 2373: Natural Language Processing, Mid-Term Project**
 **Notebook:** [Midterm_NewsBot_Intelligence_System.ipynb](Midterm_NewsBot_Intelligence_System.ipynb)
 
 ## Project Overview
@@ -65,12 +65,16 @@ Detailed results, visualizations and analysis are in the notebook.
 - The dataset has no Health category, no dates and a single source, so the system cannot classify health news, track trends over time or compare outlets.
 - Future improvements include transformer models such as BERT, entity linking (merging "blair" and "tony blair"), aspect-based sentiment for individual entities, multi-label classification for articles that cover more than one topic, and an interactive Streamlit or Gradio dashboard.
 
-## Team and Contributions
+## Author and Contributions
 
-**Team members:** Raelon Reed, [add teammates' names]
+**Author:** Raelon Reed (individual project)
 
-**My contributions:**
-- [List the modules and tasks you were responsible for, for example: dataset selection and loading, preprocessing pipeline, classification experiments, analysis write-up]
+I completed this project independently, including:
+- Selecting and preparing the BBC News dataset (loading, duplicate removal and data quality checks)
+- Building the preprocessing pipeline and the TF-IDF, POS, syntax, sentiment and NER analyses
+- Training, comparing and tuning the classification models, including error analysis
+- Integrating all components into the NewsBot Intelligence System and testing it on new articles
+- Writing the analysis, business insights and documentation
 
 ## Video Demonstration (Optional)
 
