@@ -25,8 +25,8 @@ In this lab I explored how raw text is cleaned and prepared for NLP analysis. I 
 
 ## Files
 
-- [L02_RaelonReed_ITAI_2373_ (4) (2).ipynb](L02_RaelonReed_ITAI_2373_%20(4)%20(2).ipynb): completed lab notebook
-- [L02_Journal_RaelonReed_ITAI_2373 (1).docx](L02_Journal_RaelonReed_ITAI_2373%20(1).docx): learning journal reflection
+- [L02_RaelonReed_ITAI_2373.ipynb](L02_RaelonReed_ITAI_2373.ipynb): completed lab notebook
+- [L02_Journal_RaelonReed_ITAI_2373.docx](L02_Journal_RaelonReed_ITAI_2373.docx): learning journal reflection
 
 ## Tools
 
