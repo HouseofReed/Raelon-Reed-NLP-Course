@@ -2,15 +2,15 @@
 
 ## Raelon Reed
 
-**Course:** Natural Language Processing (ITAI 2373)
+**Course:** ITAI 2373 - Natural Language Processing 
 
-Welcome to my Natural Language Processing course portfolio. This repository documents my learning journey throughout the course and showcases the labs and mid-term project I completed while building skills in how computers process and understand human language.
+Welcome to my Natural Language Processing (NLP) course portfolio. This repository documents my learning journey throughout the course and showcases the labs and projects I completed while building skills in how computers process and understand human language.
 
 ---
 
 ## About Me
 
-I am currently pursuing an Associate of Applied Science in Artificial Intelligence. This course builds on my machine learning coursework ([ITAI 1371 portfolio](https://github.com/HouseofReed/Raelon-Reed-ML-Course)) by focusing on how computers process, represent and interpret human language. My goal is to apply these skills to real-world problems such as understanding customer feedback, organizing large collections of documents and extracting useful information from text.
+I am currently pursuing an Associate of Applied Science in Artificial Intelligence. This course builds on my machine learning coursework ([ITAI 1371 portfolio](https://github.com/HouseofReed/Raelon-Reed-ML-Course)) by focusing on how computers process, represent and interpret human language. My goal is to apply these skills to real world problems such as understanding customer feedback, organizing large collections of documents and extracting useful information from text.
 
 ---
 
@@ -19,13 +19,13 @@ I am currently pursuing an Associate of Applied Science in Artificial Intelligen
 Throughout this course I learned how to:
 
 - Preprocess text: cleaning, tokenization, stop word removal and lemmatization
-- Represent text with Bag-of-Words and TF-IDF, including n-grams
-- Apply part-of-speech tagging and analyze grammatical patterns
-- Use dependency parsing to extract subject-verb-object relationships
-- Perform rule-based sentiment analysis (VADER, TextBlob) and machine learning sentiment classification
+- Represent text with Bag of Words and TF-IDF, including n-grams
+- Apply part of speech tagging and analyze grammatical patterns
+- Use dependency parsing to extract subject verb object relationships
+- Perform rule based sentiment analysis (VADER, TextBlob) and machine learning sentiment classification
 - Analyze speech emotion using audio features (pitch, energy, spectral features)
 - Combine text and audio features in multimodal analysis (early fusion)
-- Build multi-class text classifiers and evaluate them (accuracy, precision, recall, F1-score, confusion matrices, cross-validation)
+- Build multi class text classifiers and evaluate them (accuracy, precision, recall, F1-score, confusion matrices, cross validation)
 - Perform named entity recognition and entity relationship analysis
 - Evaluate bias, fairness and ethical risks in NLP systems
 
