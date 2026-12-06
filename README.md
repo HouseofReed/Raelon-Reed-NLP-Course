@@ -56,6 +56,8 @@ Raelon-Reed-NLP-Course/
 ├── Labs/
 │   ├── Lab01-NLP-in-Action/
 │   ├── Lab02-Basic-NLP-Preprocessing/
+│   ├── Lab04-Text-Representation/
+│   ├── Lab05-POS-Tagging/
 │   ├── Lab07-Sentiment-and-Emotion-Analysis/
 │   └── ...
 │
@@ -105,8 +107,8 @@ Some of the topics explored during this course, and where each one appears in th
 | 1 | Introduction to NLP and real-world applications | [Lab 01](Labs/Lab01-NLP-in-Action/), NewsBot business case |
 | 2 | Text preprocessing | [Lab 02](Labs/Lab02-Basic-NLP-Preprocessing/), NewsBot preprocessing pipeline |
 | 3 | Audio and speech preprocessing | Lab 07 speech features |
-| 4 | Text representation (Bag-of-Words, TF-IDF) | Lab 07, NewsBot |
-| 5 | Part-of-speech tagging | NewsBot POS analysis |
+| 4 | Text representation (Bag-of-Words, TF-IDF) | [Lab 04](Labs/Lab04-Text-Representation/), Lab 07, NewsBot |
+| 5 | Part-of-speech tagging | [Lab 05](Labs/Lab05-POS-Tagging/), NewsBot POS analysis |
 | 6 | Syntax parsing and semantic analysis | NewsBot dependency parsing |
 | 7 | Sentiment and emotion analysis | [Lab 07](Labs/Lab07-Sentiment-and-Emotion-Analysis/), NewsBot |
 | 8 | Text classification and named entity recognition | NewsBot classifier and NER |
