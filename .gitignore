@@ -1,0 +1,12 @@
+# Datasets are downloaded from Kaggle, not stored in the repository
+*.csv
+*.zip
+
+# Never upload API keys or credentials
+kaggle.json
+.env
+
+# Notebook and Python clutter
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
