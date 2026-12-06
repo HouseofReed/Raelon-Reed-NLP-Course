@@ -78,7 +78,7 @@ I completed this project independently, including:
 
 ## Video Demonstration (Optional)
 
-[Add the link to the video demonstration here if your team records one]
+[Add the link to the video demonstration here if I record one]
 
 ## Tools
 
