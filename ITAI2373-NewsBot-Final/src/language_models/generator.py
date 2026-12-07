@@ -147,7 +147,8 @@ class ContentEnhancer:
             insights.append(f"{neg_share.iloc[-1]:.0%} of {neg_share.index[-1]} articles are negative in tone, "
                             f"compared with {neg_share.iloc[0]:.0%} of {neg_share.index[0]} articles.")
         if "date" in df and df["date"].notna().any() and "polarity" in df:
-            yearly = df.dropna(subset=["date"]).groupby(pd.to_datetime(df["date"]).dt.year)["polarity"].mean()
+            dated = df.dropna(subset=["date"])
+            yearly = dated.groupby(pd.to_datetime(dated["date"]).dt.year.astype(int))["polarity"].mean()
             if len(yearly) > 1:
                 insights.append(f"Average sentiment moved from {yearly.iloc[0]:+.2f} in {yearly.index[0]} to "
                                 f"{yearly.iloc[-1]:+.2f} in {yearly.index[-1]}; the most negative year was "
