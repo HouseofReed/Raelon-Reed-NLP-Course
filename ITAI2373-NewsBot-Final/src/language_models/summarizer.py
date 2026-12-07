@@ -26,7 +26,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from ..data_processing.text_preprocessor import TextPreprocessor
-from ..utils.optional import load_hf_pipeline, logger
+from ..utils.optional import load_summarizer, logger
 
 SUMMARY_LENGTHS = {"brief": 2, "balanced": 3, "detailed": 5}
 ABSTRACTIVE_LENGTHS = {"brief": (20, 45), "balanced": (40, 90), "detailed": (80, 160)}
@@ -72,7 +72,7 @@ class IntelligentSummarizer:
                  lead_bias: float = 0.15):
         self.preprocessor = TextPreprocessor()
         self.lead_bias = lead_bias
-        self._abstractive = load_hf_pipeline("summarization", model_name) if use_transformers else None
+        self._abstractive = load_summarizer(model_name) if use_transformers else None
         self.backend = f"abstractive ({model_name}) + extractive" if self._abstractive else "extractive (TextRank)"
         logger.info("Summarizer backend: %s", self.backend)
 

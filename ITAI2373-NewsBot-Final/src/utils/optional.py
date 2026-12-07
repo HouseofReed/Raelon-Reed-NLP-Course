@@ -83,3 +83,41 @@ def load_hf_pipeline(task: str, model: str):
     except Exception as exc:  # no internet, model not found, out of memory
         logger.warning("Could not load %s model %s: %s", task, model, exc)
         return None
+
+
+class _Seq2SeqSummarizer:
+    """Minimal stand-in for the old ``pipeline("summarization")``.
+
+    transformers v5 removed the summarization pipeline, so this loads the
+    seq2seq model directly and keeps the same call signature and output format.
+    """
+
+    def __init__(self, transformers, model: str):
+        self.tokenizer = transformers.AutoTokenizer.from_pretrained(model)
+        self.model = transformers.AutoModelForSeq2SeqLM.from_pretrained(model)
+        torch = optional_import("torch")
+        self.device = "cuda" if torch is not None and torch.cuda.is_available() else "cpu"
+        self.model.to(self.device).eval()
+
+    def __call__(self, text: str, min_length: int = 30, max_length: int = 130, truncation: bool = True, **_):
+        batch = self.tokenizer([text], return_tensors="pt", truncation=truncation, max_length=1024).to(self.device)
+        out = self.model.generate(**batch, min_length=min_length, max_length=max_length, num_beams=4,
+                                  no_repeat_ngram_size=3, early_stopping=True)
+        return [{"summary_text": self.tokenizer.decode(out[0], skip_special_tokens=True)}]
+
+
+@lru_cache(maxsize=None)
+def load_summarizer(model: str):
+    """Load an abstractive summarizer (pipeline on transformers v4, direct model on v5)."""
+    transformers = optional_import("transformers")
+    if transformers is None:
+        return None
+    try:
+        return transformers.pipeline("summarization", model=model)
+    except Exception:
+        pass
+    try:
+        return _Seq2SeqSummarizer(transformers, model)
+    except Exception as exc:  # no internet, model not found, out of memory
+        logger.warning("Could not load summarization model %s: %s", model, exc)
+        return None
