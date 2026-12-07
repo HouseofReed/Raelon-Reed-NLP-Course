@@ -69,7 +69,10 @@ def _unzip_all(folder: Path) -> None:
     """Extract and delete every zip file in ``folder``."""
     for z in folder.glob("*.zip"):
         with zipfile.ZipFile(z) as zf:
-            zf.extractall(folder)
+            for member in zf.namelist():
+                name = Path(member).name
+                if name in (BBC_FILE, HUFFPOST_FILE) and not (folder / name).exists():
+                    (folder / name).write_bytes(zf.read(member))  # flatten any subfolders
         z.unlink()
 
 
@@ -89,6 +92,7 @@ def ensure_datasets(raw_dir: str | Path = "data/raw", need_huffpost: bool = True
         if not (raw_dir / name).exists() and cache and (cache / name).exists():
             shutil.copy(cache / name, raw_dir / name)
 
+    _unzip_all(raw_dir)  # a zip uploaded in an earlier run
     missing = [n for n in wanted if not (raw_dir / n).exists()]
     if missing and in_colab():
         if not _kaggle_ready(storage):
@@ -115,6 +119,7 @@ def ensure_datasets(raw_dir: str | Path = "data/raw", need_huffpost: bool = True
 
             for fname, data in files.upload().items():
                 (raw_dir / fname).write_bytes(data)
+            _unzip_all(raw_dir)  # accept the Kaggle zip as-is
     if cache:
         for name in wanted:
             if (raw_dir / name).exists() and not (cache / name).exists():
