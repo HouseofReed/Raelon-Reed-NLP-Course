@@ -4,9 +4,8 @@ This guide is for anyone who wants to use NewsBot 2.0. No programming experience
 
 ## 1. What you need
 - A Google account (for Google Colab and Google Drive)
-- A free Kaggle account and its API key (`kaggle.json`), or the two dataset files downloaded from Kaggle
-
-**Get your Kaggle key:** kaggle.com → your profile picture → **Settings** → **API** → **Create New Token**. A file called `kaggle.json` downloads. Keep it private: it works like a password.
+- The two dataset files from Kaggle (free account): **BBC News Train.csv** from the [Learn AI BBC competition](https://www.kaggle.com/competitions/learn-ai-bbc/data) and the zip of the [News Category Dataset](https://www.kaggle.com/datasets/rmisra/news-category-dataset) (you can upload the zip as it is)
+- Optional: a Kaggle API key (`kaggle.json`) for automatic downloads. Kaggle's newer settings page may show the key as text to copy instead of a file download; in that case, simply upload the dataset files instead. Keep any key private: it works like a password.
 
 ## 2. Running the notebooks (tutorial)
 
@@ -14,7 +13,7 @@ This guide is for anyone who wants to use NewsBot 2.0. No programming experience
 2. **Runtime > Change runtime type > T4 GPU** (optional, but the language models run much faster).
 3. Click **Runtime > Run all**.
 4. Allow access to Google Drive when asked (the datasets are saved in `MyDrive/NewsBot2` so you only download them once).
-5. The first time, upload your `kaggle.json` when the upload button appears. The datasets download automatically.
+5. The first time, an upload button appears. Click **Cancel upload** if you have no `kaggle.json`; the notebook then asks for the dataset files, and you can select **BBC News Train.csv** and the News Category zip (or the unzipped `News_Category_Dataset_v3.json`) together. They are copied to Google Drive, so the other notebooks find them without asking again.
 
 | Notebook | What you will see | Time (GPU) |
 |---|---|---|
@@ -73,6 +72,8 @@ print(newsbot.query_interface("Show me positive technology news from 2016")["res
 **The first cell asks for Google Drive access. Is that required?** It is used to store the datasets and results between notebooks. If you prefer not to, cancel and upload the two dataset files when asked; they will be kept only for that session.
 
 **"403 Forbidden" when downloading the BBC data.** Open the [competition page](https://www.kaggle.com/competitions/learn-ai-bbc/data), click **Join Competition / I Understand and Accept**, then run the cell again.
+
+**The upload finished but the notebook says a dataset is missing.** Make sure the file names match (`BBC News Train.csv`, `News_Category_Dataset_v3.json`, or the Kaggle zip that contains it), then run the cell again.
 
 **A language model failed to download.** NewsBot automatically uses the lighter fallback (for example extractive summaries instead of DistilBART) and prints a warning. Rerun later or check your internet connection.
 

@@ -719,3 +719,43 @@ Return True when ``module_name`` can be imported.
 ```python
 has_module(module_name: str) -> bool
 ```
+
+### function `load_hf_pipeline`
+
+Create a Hugging Face transformers pipeline, or return None on failure.
+
+```python
+load_hf_pipeline(task: str, model: str)
+```
+
+### function `load_spacy`
+
+Load a spaCy pipeline, or return None if spaCy or the model is missing.
+
+```python
+load_spacy(model_name: str = en_core_web_sm)
+```
+
+### function `load_summarizer`
+
+Load an abstractive summarizer (pipeline on transformers v4, direct model on v5).
+
+```python
+load_summarizer(model: str)
+```
+
+### function `load_vader`
+
+Return NLTK's VADER analyzer, or None when NLTK or the lexicon is missing.
+
+```python
+load_vader()
+```
+
+### function `optional_import`
+
+Import a module if it is installed, otherwise return ``None``.
+
+```python
+optional_import(module_name: str)
+```
