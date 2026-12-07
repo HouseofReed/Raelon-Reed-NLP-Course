@@ -127,6 +127,7 @@ def ensure_datasets(raw_dir: str | Path = "data/raw", need_huffpost: bool = True
 
 def results_dir(local: str | Path = "data/results") -> Path:
     """Folder for figures and JSON results (Drive when available, so they survive the session)."""
-    path = (DRIVE_DIR / "results") if in_colab() and DRIVE_DIR.exists() else Path(local)
+    storage = mount_drive() if in_colab() else None  # mount Drive so results survive the session
+    path = (storage / "results") if storage else Path(local)
     path.mkdir(parents=True, exist_ok=True)
     return path
