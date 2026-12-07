@@ -27,13 +27,22 @@ Every component has a lightweight fallback, so the system still runs (with simpl
 
 ## Results at a glance
 
+All numbers come from the final Google Colab run (December 2026); details are in each notebook's Findings section.
+
 | Component | Metric | Result |
 |---|---|---|
-| Classification (BBC test split, 288 articles) | Accuracy / macro F1 | 97.2% / 0.972 (5-fold CV: 97.7% ± 1.1) |
-| Calibration | Expected calibration error | 0.055 |
-| Review flag | Accuracy on confident predictions | 98.9%, with 5.9% of articles sent to human review |
+| Classification (BBC test split, 288 articles) | Accuracy / macro F1 | 97.6% / 0.976 (5-fold CV: 97.8% ± 1.1) |
+| Calibration and review flag | ECE; accuracy of automatic decisions at threshold 0.60 | 0.058; 98.9% with 5.6% sent to review (57% of errors caught) |
+| Domain shift (BBC model on 899 HuffPost articles) | Accuracy; accuracy when confident | 54.5%; 84.1% (74% flagged for review) |
+| Topic modeling (8,008 HuffPost articles) | Best model, NPMI coherence, diversity | NMF, 15 topics, 0.129, 0.913 |
+| Summarization (50 CNN/DailyMail articles) | ROUGE-1 / 2 / L | DistilBART 0.339 / 0.149 / 0.250 vs Lead-3 0.287 / 0.128 / 0.215 |
+| Semantic search | Precision@10 (8 queries) | 0.79 with MiniLM embeddings vs 0.56 with LSA |
+| Language detection | Accuracy at 3 / 12 / 40 words | 55% / 93% / 100% |
+| Cross-lingual consistency (ES, FR, DE) | Category agreement; round-trip chrF | 100%; 75.0 to 83.2 |
+| Conversation | Intent accuracy on 40 hand-written queries; multi-turn task completion | 92.5%; 9 of 9 turns |
+| Integration | Knowledge graph; edge cases; tests | 883 entities and 2,497 relationships; 9 of 9 handled; 35 of 35 tests pass |
 
-*The complete results for every module (topics, sentiment trends, summarization, search, multilingual and conversation) are in the notebooks and in `docs/technical_documentation.md`.*
+![Summarization quality](reports/figures/rouge_comparison.png)
 
 ## Repository structure
 

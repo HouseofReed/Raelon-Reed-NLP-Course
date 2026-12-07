@@ -145,7 +145,62 @@ All settings are in `config/settings.py` (`NewsBot2Config`). Pass keyword argume
 
 **Optimization tips:** use a GPU runtime for DistilBART, MarianMT and the emotion model; lower `huffpost_sample_size` or `kg_max_articles` in `build()` for faster startup; set `use_transformers=False` for quick experiments.
 
-## 7. Limitations and ethical considerations
+## 7. Results
+
+All results come from the final Google Colab run (T4 GPU runtime, December 2026). Figures are in `reports/figures/`.
+
+### 7.1 Data
+BBC: 1,440 articles after cleaning, 5 balanced categories (imbalance ratio 1.46), average 385 words, fully lowercased. HuffPost: 8,008 articles sampled across January 2012 to September 2022, 9 mapped categories (imbalance ratio 28.4), average 30 words. Preprocessing reduced the vocabulary by 42% (BBC) and 52% (HuffPost).
+
+### 7.2 Classification
+| Measure | Result |
+|---|---|
+| Test accuracy / macro F1 (288 articles) | 97.6% / 0.976 |
+| 5-fold cross-validation accuracy | 97.8% ± 1.1% |
+| Midterm-style single model on the same split | 97.9% / 0.979 |
+| Members: SVM / logistic regression / Naive Bayes | 97.6% / 96.5% / 97.2% |
+| Expected calibration error | 0.058 |
+| Threshold 0.60: auto-routed, accuracy, errors caught by review | 94.4%, 98.9%, 57% |
+| Threshold 0.70: auto-routed, accuracy, errors caught by review | 92.0%, 99.6%, 86% |
+| Articles with a secondary label | 5.6% |
+| HuffPost domain shift (899 articles): accuracy, macro F1, flagged, accuracy when confident | 54.5%, 0.535, 74%, 84.1% |
+
+The ensemble matches the single model's accuracy (a one-article difference) but adds calibrated confidence, which is what the review flag and multi-label output rely on. The 7 test errors are all overlapping topics (mainly Business and Politics).
+
+### 7.3 Topics, trends and sentiment
+NMF with 15 topics was selected (NPMI 0.129, diversity 0.913); LDA peaked at 6 topics (NPMI 0.060). Emerging topics: Trump, Biden, Republican party. Declining: lifestyle and wellness topics. Topic clustering: silhouette 0.318, purity 0.55. Average polarity by category ranges from -0.177 (World) to +0.074 (Health); 15 months were flagged as sentiment anomalies (|z| > 2), the strongest being December 2014 (z = +5.79) and August 2017 (z = -4.65).
+
+### 7.4 Language models
+| Summarizer (50 CNN/DailyMail articles) | ROUGE-1 | ROUGE-2 | ROUGE-L |
+|---|---|---|---|
+| Lead-3 baseline | 0.287 | 0.128 | 0.215 |
+| TextRank | 0.278 | 0.114 | 0.199 |
+| DistilBART | 0.339 | 0.149 | 0.250 |
+
+Semantic search precision@10 averaged 0.79 with MiniLM embeddings and 0.56 with LSA. Duplicate detection found 5 near-identical pairs (cosine ≥ 0.95).
+
+### 7.5 Multilingual
+Language detection accuracy (langdetect) was 55%, 78%, 93% and 100% at 3, 6, 12 and 40 words; the function-word fallback scored 52%, 75%, 96% and 100%. In the consistency experiment (20 articles per language), detection and category agreement were 100% for Spanish, French and German; round-trip chrF was 79.8, 75.0 and 83.2; sentiment label agreement was 85%; entity Jaccard was 0.544, 0.427 and 0.614.
+
+### 7.6 Conversation
+The intent classifier (498 generated training queries, 10 intents) scored 100% on held-out templates and 92.5% on 40 hand-written queries. Scripted multi-turn conversations: 9 of 9 turns understood and answered.
+
+### 7.7 Integration and performance
+The full system was built on 9,448 articles. Knowledge graph: 883 entities, 2,497 relationships (275 with typed relations). Batch processing of 204 inputs: no crash, 3 recorded errors (all intentionally invalid inputs). Edge cases handled: 9 of 9. Tests: 35 of 35 passed in Colab.
+
+| Operation | Average time per item |
+|---|---|
+| Classification | 31 ms |
+| Sentiment | 28 ms |
+| Entities | 134 ms |
+| Semantic search | 75 ms |
+| Conversational query | 655 ms |
+| Abstractive summary | 13.5 s |
+| Full analysis | 21.1 s |
+
+Times were measured with Python memory tracing enabled, which adds overhead, so they are upper bounds.
+
+## 8. Limitations and ethical considerations
 
 - **Lowercased BBC text** weakens NER and proper-noun detection. The knowledge graph therefore relies more on the correctly cased HuffPost articles.
 - **Time and domain:** BBC articles are from 2004-2005 (UK English); HuffPost headlines are short and US-focused. The domain-shift test in notebook 02 quantifies the effect.
