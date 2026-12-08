@@ -8,7 +8,7 @@ This was an individual project, so I was responsible for all of NewsBot 2.0: def
 
 ## AI assistance
 
-I used Claude (Anthropic) as an AI assistant for code generation, debugging and writing. I defined the project scope and design, ran all experiments in Colab, and reviewed and verified every result.
+I used Claude (Anthropic) as an AI assistant for code debugging and writing. I defined the project scope and design, ran all experiments in Colab, and reviewed and verified every result.
 
 ## External resources
 
