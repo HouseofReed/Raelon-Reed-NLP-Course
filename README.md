@@ -136,7 +136,10 @@ Some of the topics explored during this course, and where each one appears in th
 | 6 | Syntax parsing and semantic analysis | NewsBot dependency parsing |
 | 7 | Sentiment and emotion analysis | [Lab 07](Labs/Lab07-Sentiment-and-Emotion-Analysis/), NewsBot |
 | 8 | Text classification and named entity recognition | NewsBot classifier and NER |
-| Final project | Topic modeling, language models (summarization and semantic search), multilingual analysis and conversational interfaces | [NewsBot 2.0](ITAI2373-NewsBot-Final/) |
+| 9 | Topic modeling | [NewsBot 2.0](ITAI2373-NewsBot-Final/) topic discovery (LDA, NMF) and topic trends |
+| 10 | Large language models | NewsBot 2.0 summarization (DistilBART), sentence embeddings and semantic search |
+| 11 | Machine translation | NewsBot 2.0 language detection and translation (MarianMT) |
+| 12 | Conversational AI | NewsBot 2.0 conversational query interface |
 
 ---
 
