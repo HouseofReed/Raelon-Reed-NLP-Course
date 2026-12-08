@@ -10,7 +10,7 @@ Welcome to my Natural Language Processing (NLP) course portfolio. This repositor
 
 ## About Me
 
-I am currently pursuing an Associate of Applied Science in Artificial Intelligence. This course builds on my machine learning coursework ([ITAI 1371 portfolio](https://github.com/HouseofReed/Raelon-Reed-ML-Course)) by focusing on how computers process, represent and interpret human language. My goal is to apply these skills to real world problems such as understanding customer feedback, organizing large collections of documents and extracting useful information from text.
+I am currently pursuing an Associate of Applied Science in Artificial Intelligence. This course builds on my machine learning coursework ([ITAI 1371 portfolio](https://github.com/HouseofReed/Raelon-Reed-ML-Course)) by focusing on how computers process, represent and interpret human language. My goal is to apply these skills to real-world problems such as understanding customer feedback, organizing large collections of documents and extracting useful information from text.
 
 ---
 
@@ -20,13 +20,18 @@ Throughout this course I learned how to:
 
 - Preprocess text: cleaning, tokenization, stop word removal and lemmatization
 - Represent text with Bag of Words and TF-IDF, including n-grams
-- Apply part of speech tagging and analyze grammatical patterns
-- Use dependency parsing to extract subject verb object relationships
-- Perform rule based sentiment analysis (VADER, TextBlob) and machine learning sentiment classification
+- Apply part-of-speech tagging and analyze grammatical patterns
+- Use dependency parsing to extract subject-verb-object relationships
+- Perform rule-based sentiment analysis (VADER, TextBlob) and machine learning sentiment classification
 - Analyze speech emotion using audio features (pitch, energy, spectral features)
 - Combine text and audio features in multimodal analysis (early fusion)
-- Build multi class text classifiers and evaluate them (accuracy, precision, recall, F1-score, confusion matrices, cross validation)
+- Build multi-class text classifiers and evaluate them (accuracy, precision, recall, F1-score, confusion matrices, cross-validation)
 - Perform named entity recognition and entity relationship analysis
+- Discover topics with LDA and NMF and track how topics change over time
+- Summarize text with extractive (TextRank) and abstractive (DistilBART) methods and evaluate summaries with ROUGE
+- Build semantic search with sentence embeddings
+- Detect languages and translate text with machine translation models (MarianMT)
+- Build a conversational interface with intent classification, slot extraction and conversation memory
 - Evaluate bias, fairness and ethical risks in NLP systems
 
 ---
@@ -41,10 +46,15 @@ Throughout this course I learned how to:
 - spaCy
 - VADER and TextBlob
 - librosa (audio processing)
+- Hugging Face Transformers and Sentence-Transformers
+- PyTorch
+- langdetect
 - Matplotlib, Seaborn and WordCloud
 - NetworkX
-- Kaggle datasets
+- pytest
 - Git and GitHub
+
+**Data sources:** Kaggle (BBC News, HuffPost News Category Dataset) and Hugging Face (CNN/DailyMail)
 
 ---
 
@@ -58,8 +68,7 @@ Raelon-Reed-NLP-Course/
 │   ├── Lab02-Basic-NLP-Preprocessing/
 │   ├── Lab04-Text-Representation/
 │   ├── Lab05-POS-Tagging/
-│   ├── Lab07-Sentiment-and-Emotion-Analysis/
-│   └── ...
+│   └── Lab07-Sentiment-and-Emotion-Analysis/
 │
 ├── ITAI2373-NewsBot-Midterm/
 ├── ITAI2373-NewsBot-Final/
@@ -68,6 +77,8 @@ Raelon-Reed-NLP-Course/
 ├── requirements.txt
 └── .gitignore
 ```
+
+Labs 03 and 06 are not included in this portfolio.
 
 ---
 
@@ -125,9 +136,10 @@ Some of the topics explored during this course, and where each one appears in th
 | 6 | Syntax parsing and semantic analysis | NewsBot dependency parsing |
 | 7 | Sentiment and emotion analysis | [Lab 07](Labs/Lab07-Sentiment-and-Emotion-Analysis/), NewsBot |
 | 8 | Text classification and named entity recognition | NewsBot classifier and NER |
+| Final project | Topic modeling, language models (summarization and semantic search), multilingual analysis and conversational interfaces | [NewsBot 2.0](ITAI2373-NewsBot-Final/) |
 
 ---
 
 ## Reflection
 
-This portfolio represents the work I have completed throughout my Natural Language Processing course, and this course changed how I think about language data. In my machine learning course I treated text mostly as input for a classifier. In this course I learned that each step of the pipeline, from how text is cleaned to how sentences are parsed, shapes what a model can and cannot understand. One of the clearest lessons came from comparing methods: in Lab 07, a rule based tool (VADER) outperformed machine learning models that were trained on too little data, and in the NewsBot project, lowercased source text weakened entity recognition. Both showed me that data quality and method choice matter as much as the algorithm itself. I also gained a stronger awareness of the ethical side of NLP, especially how emotion and sentiment systems can be biased against people who express themselves differently. I look forward to building on these skills in future artificial intelligence and data science projects.
+This portfolio represents the work I have completed throughout my Natural Language Processing course, and this course changed how I think about language data. In my machine learning course I treated text mostly as input for a classifier. In this course I learned that each step of the pipeline, from how text is cleaned to how sentences are parsed, shapes what a model can and cannot understand. One of the clearest lessons came from comparing methods: in Lab 07, a rule-based tool (VADER) outperformed machine learning models that were trained on too little data, and in the NewsBot project, lowercased source text weakened entity recognition. Both showed me that data quality and method choice matter as much as the algorithm itself. I also gained a stronger awareness of the ethical side of NLP, especially how emotion and sentiment systems can be biased against people who express themselves differently. I look forward to building on these skills in future artificial intelligence and data science projects.
